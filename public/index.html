@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salla Sportive</title>
+<meta name="description" content="Anëtarësimi, pagesat dhe vizitat në sallë, në një vend.">
+<meta name="theme-color" content="#141517">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icons/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth">
+
+<section class="auth-side">
+  <svg class="plate" viewBox="0 0 400 400" aria-hidden="true" fill="none">
+    <circle cx="200" cy="200" r="198" fill="#1b1d20"/>
+    <circle cx="200" cy="200" r="178" stroke="#ff5a1f" stroke-width="13"/>
+    <circle cx="200" cy="200" r="150" stroke="#26292d" stroke-width="3"/>
+    <circle cx="200" cy="200" r="128" stroke="#26292d" stroke-width="3"/>
+    <circle cx="200" cy="200" r="106" stroke="#26292d" stroke-width="3"/>
+    <circle cx="200" cy="200" r="62" fill="#24272b"/>
+    <circle cx="200" cy="200" r="26" fill="#141517"/>
+  </svg>
+  <div class="brand"><img src="/icons/mark.svg" alt="" width="38" height="38"><span>Salla<br>Sportive</span></div>
+  <div>
+    <h1>Eja, hyr, stërvitu.</h1>
+    <p>Shiko kur skadon anëtarësimi, hyr në sallë me kodin QR dhe ndiq vizitat e tua.</p>
+  </div>
+</section>
+
+<main class="auth-main">
+  <div class="auth-box">
+    <div class="seg" role="tablist" aria-label="Llogaria">
+      <button type="button" role="tab" id="tab-login" aria-controls="login" aria-selected="true">Kyçu</button>
+      <button type="button" role="tab" id="tab-register" aria-controls="register" aria-selected="false">Regjistrohu</button>
+    </div>
+
+    <form id="login" role="tabpanel" aria-labelledby="tab-login" novalidate>
+      <h2>Mirë se erdhe</h2>
+      <div class="field"><label for="identifier">Email ose përdorues</label>
+        <input id="identifier" name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div id="login-pw"></div>
+      <p class="note bad" id="login-error" role="alert" hidden></p>
+      <button class="btn primary wide">Kyçu</button>
+    </form>
+
+    <form id="register" role="tabpanel" aria-labelledby="tab-register" novalidate hidden>
+      <h2>Krijo llogarinë</h2>
+      <div class="field"><label for="name">Emri dhe mbiemri</label><input id="name" name="name" autocomplete="name" maxlength="120" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" name="email" autocomplete="email" maxlength="190" required></div>
+      <div class="field"><label for="phone">Telefoni</label><input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="30" placeholder="+383 44 123 456" required></div>
+      <div id="register-pw"></div>
+      <p class="note">Anëtarësimi aktivizohet kur të paguash planin në recepsion.</p>
+      <button class="btn primary wide">Krijo llogarinë</button>
+    </form>
+
+    <p class="install" id="install" hidden><button type="button" class="btn small"><svg class="i" aria-hidden="true"><use href="/icons/sprite.svg#download"></use></svg>Instalo aplikacionin</button></p>
+    <noscript><p class="note bad">Ky aplikacion ka nevojë për JavaScript.</p></noscript>
+  </div>
+</main>
+
+<script type="module" src="/js/auth.js"></script>
+</body>
+</html>

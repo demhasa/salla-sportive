@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Salla Sportive",
+  "short_name": "Salla",
+  "description": "Anëtarësimi, pagesat dhe vizitat në sallë, në një vend.",
+  "lang": "sq",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#141517",
+  "theme_color": "#141517",
+  "categories": ["fitness", "business"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
