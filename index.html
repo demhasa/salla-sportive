@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Salla Sportive</title>
+<link rel="stylesheet" href="style.css?v=7">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f6f4a">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>.qr-link{display:block;text-align:center;background:#1f6f4a;color:#fff;text-decoration:none;padding:14px;border-radius:10px;margin-bottom:16px;font-weight:600}</style>
+</head>
+<body class="client">
+<header class="topbar">
+  <b>Salla Sportive</b>
+  <div id="who" hidden><span id="whoName"></span><button class="ghost-light" id="logout">Dil</button></div>
+</header>
+
+<main class="portal">
+  <section id="auth" class="card">
+    <div class="seg">
+      <button class="on" data-mode="login" type="button">Kyçu</button>
+      <button data-mode="register" type="button">Regjistrohu</button>
+    </div>
+
+    <form id="loginForm">
+      <label>Email ose përdorues <input name="identifier" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Fjalëkalimi <input type="password" name="password" autocomplete="current-password" required></label>
+      <button class="primary wide" type="submit">Kyçu</button>
+    </form>
+
+    <form id="registerForm" hidden>
+      <div class="two">
+        <label>Emri <input name="emri" autocomplete="given-name" required></label>
+        <label>Mbiemri <input name="mbiemri" autocomplete="family-name" required></label>
+      </div>
+      <label>Email <input type="email" name="email" autocomplete="email" required></label>
+      <label>Telefoni <input name="telefoni" autocomplete="tel"></label>
+      <label>Plani <select name="plan_id" id="planSelect" required></select></label>
+      <label>Fjalëkalimi (min. 8 karaktere) <input type="password" name="fjalekalimi" autocomplete="new-password" minlength="8" required></label>
+      <p class="hint">Pas regjistrimit, anëtarësimi aktivizohet kur stafi të regjistrojë pagesën në sallë.</p>
+      <button class="primary wide" type="submit">Krijo llogarinë</button>
+    </form>
+  </section>
+
+  <section id="dash" hidden>
+    <a class="qr-link" href="qr.html">Hyrja me QR dhe statistikat e mia</a>
+    <div class="card" id="statusCard"></div>
+
+    <div class="seg" id="dashTabs">
+      <button class="on" data-tab="payments" type="button">Pagesat</button>
+      <button data-tab="checkins" type="button">Hyrjet</button>
+      <button data-tab="account" type="button">Llogaria</button>
+    </div>
+
+    <div class="cpanel" id="tab-payments">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Data</th><th>Shuma</th><th>Metoda</th></tr></thead>
+        <tbody id="payBody"></tbody>
+      </table></div>
+    </div>
+
+    <div class="cpanel" id="tab-checkins" hidden>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Hyrjet e fundit në sallë</th></tr></thead>
+        <tbody id="inBody"></tbody>
+      </table></div>
+    </div>
+
+    <div class="cpanel" id="tab-account" hidden>
+      <form id="phoneForm" class="card">
+        <h3>Të dhënat e kontaktit</h3>
+        <label>Telefoni <input name="telefoni" id="phoneInput"></label>
+        <button class="primary" type="submit">Ruaj</button>
+      </form>
+      <form id="passForm" class="card">
+        <h3>Ndrysho fjalëkalimin</h3>
+        <label>Fjalëkalimi aktual <input type="password" name="aktual" autocomplete="current-password" required></label>
+        <label>Fjalëkalimi i ri (min. 8 karaktere) <input type="password" name="e_re" autocomplete="new-password" minlength="8" required></label>
+        <button class="primary" type="submit">Ndrysho</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<div id="toast" role="status"></div>
+<script src="client.js?v=7"></script>
+<script>
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

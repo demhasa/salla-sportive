@@ -1,0 +1,143 @@
+:root{
+  --bg:#f1f4f2; --surface:#fff; --ink:#14201a; --muted:#5d6b63;
+  --line:#dde3de; --brand:#1f6f4a; --side:#10231a; --bad:#b3261e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;
+  font-size:clamp(15px,.9rem + .2vw,17px)}
+h2{margin:0;font-size:clamp(1.15rem,1rem + .6vw,1.5rem)}
+h3{margin:28px 0 10px;font-size:1rem}
+img{max-width:100%}
+
+/* Login */
+.login{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:16px}
+.login form{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,5vw,32px);width:min(380px,100%)}
+.login h1{margin:0 0 4px;font-size:1.5rem}
+.login p{margin:0 0 20px;color:var(--muted)}
+.login button{width:100%;margin-top:6px}
+
+/* Layout me menu anësore (desktop dhe tablet) */
+.layout{display:grid;grid-template-columns:clamp(180px,18vw,250px) 1fr;min-height:100vh}
+aside{background:var(--side);color:#fff;padding:20px 14px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100vh;height:100dvh}
+aside h1{font-size:1.15rem;margin:0 8px}
+nav{display:flex;flex-direction:column;gap:2px}
+.tab{background:transparent;color:#bfcdc5;border:0;padding:10px 12px;border-radius:6px;cursor:pointer;font:inherit;text-align:left}
+.tab:hover{color:#fff;background:rgba(255,255,255,.06)}
+.tab.active{background:var(--brand);color:#fff}
+.user{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding:0 8px;color:#bfcdc5;font-size:.9rem;gap:8px}
+.ghost-light{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.3);padding:4px 12px}
+main{padding:clamp(14px,3vw,32px);max-width:1250px;width:100%;margin:0 auto;min-width:0}
+.panel{display:none}.panel.active{display:block}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-top:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.stat b{display:block;font-size:clamp(1.5rem,1.2rem + 1vw,2.1rem);line-height:1.1}
+.stat span{color:var(--muted);font-size:.92rem}
+.bar{display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.bar h2{margin-right:auto}
+input,select{font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;width:100%}
+#search{max-width:280px}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:9px 16px;border:1px solid var(--line);background:#fff}
+button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+button.ghost{background:transparent}
+button.danger{color:var(--bad);border-color:transparent;background:transparent;padding:4px 8px}
+button.link{border-color:transparent;background:transparent;padding:4px 8px;color:var(--brand)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.9rem}
+tr:last-child td{border-bottom:0}
+.badge{padding:2px 10px;border-radius:99px;font-size:.85rem}
+.badge.Aktiv{background:#e1f3e9;color:var(--brand)}
+.badge.Skaduar{background:#fbe5e3;color:var(--bad)}
+.empty{text-align:center;color:var(--muted);padding:26px}
+dialog{border:0;border-radius:10px;padding:24px;width:min(420px,92vw);max-height:92vh;overflow-y:auto;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin-bottom:12px}
+label{display:block;margin-bottom:12px;font-size:.9rem;color:var(--muted)}
+label input,label select{margin-top:4px;color:var(--ink)}
+.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.hint{font-size:.85rem;color:var(--muted)}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:6px;transition:transform .25s;width:max-content;max-width:92vw;z-index:50}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast.error{background:var(--bad)}
+
+/* Tablet */
+@media (max-width:1024px){
+  .layout{grid-template-columns:180px 1fr}
+  aside{padding:16px 10px}
+  th,td{padding:10px}
+}
+
+/* Telefon: menu në fund, tabelat bëhen kartela, formatet hapen nga fundi */
+@media (max-width:760px){
+  .layout{display:block}
+  aside{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;z-index:20;flex-direction:row;align-items:stretch;gap:0;
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+  aside h1,#adminName{display:none}
+  nav{flex:1;flex-direction:row;gap:2px}
+  .tab{flex:1;min-width:0;padding:10px 2px;text-align:center;font-size:.72rem}
+  .user{margin:0;padding:0}
+  .ghost-light{height:100%;padding:0 10px;font-size:.72rem}
+  main{padding:16px 14px calc(92px + env(safe-area-inset-bottom,0px))}
+  #toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+  #search{max-width:none;flex:1 1 100%}
+  .bar .primary{flex:1 1 100%}
+  input,select{font-size:16px}
+  .stats{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat{padding:14px}
+
+  table,thead,tbody,tr,td{display:block}
+  table{min-width:0}
+  thead{display:none}
+  tr{padding:10px 14px;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:0}
+  td{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 0;border:0;text-align:right;overflow-wrap:anywhere}
+  td::before{content:attr(data-label);color:var(--muted);font-size:.85rem;text-align:left;flex:none}
+  td.empty{display:block;text-align:center}
+  td.empty::before{content:none}
+  td.act{justify-content:flex-end;flex-wrap:wrap;padding-top:8px}
+  td.act::before{content:none}
+
+  dialog{margin:auto 0 0;width:100%;max-width:100%;border-radius:16px 16px 0 0;
+    padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:90vh;max-height:90dvh}
+}
+
+/* Telefona shumë të vegjël */
+@media (max-width:380px){
+  .tab{font-size:.66rem}
+  .stat b{font-size:1.4rem}
+}
+
+/* Telefon në pozicion horizontal (ekran i ulët) */
+@media (max-height:480px) and (max-width:900px){
+  aside{padding-top:2px;padding-bottom:calc(2px + env(safe-area-inset-bottom,0px))}
+  .tab{padding:6px 2px}
+}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+
+/* ---------- Portali i klientit ---------- */
+.client .topbar{background:var(--side);color:#fff;padding:14px clamp(14px,3vw,28px);padding-top:calc(14px + env(safe-area-inset-top,0px));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:10}
+.client .topbar b{font-size:1.1rem}
+#who{display:flex;align-items:center;gap:10px;font-size:.9rem;color:#bfcdc5}
+main.portal{max-width:760px;margin:0 auto;padding:clamp(14px,3vw,28px);padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.client #toast{bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(16px,3vw,24px);margin-bottom:16px}
+.card h3{margin:0 0 12px}
+.seg{display:flex;gap:4px;background:#e3e9e5;padding:4px;border-radius:8px;margin-bottom:16px}
+.seg button{flex:1;border:0;background:transparent;padding:9px 6px;border-radius:6px;color:var(--muted)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.card .seg{margin-bottom:18px}
+button.wide{width:100%}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.status-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.status-top small,.info small{display:block;color:var(--muted);font-size:.82rem}
+.status-top .badge{font-size:.95rem;padding:4px 14px}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
+.info b{font-size:1.05rem}
+.card form,form.card{margin-bottom:16px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}

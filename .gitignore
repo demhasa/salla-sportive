@@ -1,0 +1,20 @@
+# Credentials - never commit
+config.php
+.env
+.env.*
+!.env.example
+
+# Database dumps (may contain personal data)
+*.sql.gz
+*.dump
+/backups/
+
+# Local tooling
+node_modules/
+.vercel/
+*.log
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
