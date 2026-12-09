@@ -338,10 +338,11 @@ dialog form{display:flex;flex-direction:column;min-height:0}
   .door{min-height:0}
   .auth-side svg.plate{right:-40%}
 }
-@media (min-width:801px) and (max-width:1080px){.roomy{display:none}.members td small{white-space:nowrap}}
+@media (min-width:801px) and (max-width:1240px){.profile{grid-template-columns:minmax(0,1fr)}.roomy{display:none}.members td small{white-space:nowrap}th,td{padding-left:8px;padding-right:8px}.rows .btn .i{display:none}}
+#box{overflow-x:auto}
 
 /* ---------- Portrait tablet and phone: bottom bar, menu slides in ---------- */
-@media (max-width:960px){
+@media (max-width:1000px){
   input:not([type=checkbox]),select,textarea{font-size:16px} /* stops iOS zoom */
   .app{display:block}
   .side{position:fixed;z-index:40;left:0;top:0;bottom:0;width:min(280px,84vw);transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility .22s;padding-top:calc(20px + env(safe-area-inset-top,0px))}
